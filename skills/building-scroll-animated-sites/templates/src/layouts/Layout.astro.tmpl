@@ -1,0 +1,107 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+}
+const siteUrl = "{{SITE_URL}}";
+const {
+  title = "MCP-1 Obsidian | Standalone Beat Machine for Producers",
+  description = "MCP-1 Obsidian is a 16-pad standalone beat machine with a 7\" OLED display and a custom OS. Sequencer, sampler, and synth in one hardware instrument: no DAW required.",
+  canonical = siteUrl + "/",
+} = Astro.props;
+
+const productSchema = {
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "MCP-1 Obsidian",
+  "alternateName": "MCP-1 Obsidian Standalone Beat Machine",
+  "image": [
+    siteUrl + "/images/studio-scene.jpg",
+    siteUrl + "/images/band-session.jpg",
+  ],
+  "description": "Standalone beat machine with 16 velocity-sensitive drum pads, a 7-inch OLED touchscreen, dual Burr-Brown 32-bit/96kHz DACs, and a custom real-time OS (ObsidianOS). Unibody anodized aluminum. Hardware sequencer, sampler, synth engine, and mixer in one DAW-less groovebox built for producers, beat makers, and finger drummers.",
+  "sku": "MCP1-OBSDN-2026",
+  "mpn": "MCP1-001",
+  "brand": { "@type": "Brand", "name": "MCP" },
+  "manufacturer": { "@type": "Organization", "name": "MCP" },
+  "category": "Musical Instruments > Electronic Music Production Hardware > Beat Machine",
+  "audience": {
+    "@type": "PeopleAudience",
+    "audienceType": "Music producers, beat makers, electronic musicians, finger drummers",
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": siteUrl + "/#buy",
+    "priceCurrency": "USD",
+    "price": "2499.00",
+    "priceValidUntil": "2026-12-31",
+    "availability": "https://schema.org/PreOrder",
+    "itemCondition": "https://schema.org/NewCondition",
+    "seller": { "@type": "Organization", "name": "MCP" },
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "USD" },
+      "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "US" },
+    },
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "US",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 30,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/FreeReturn",
+    },
+  },
+  "additionalProperty": [
+    { "@type": "PropertyValue", "name": "Pads", "value": "16 velocity-sensitive RGB pads with aftertouch" },
+    { "@type": "PropertyValue", "name": "Display", "value": "7\" OLED touchscreen, 120Hz" },
+    { "@type": "PropertyValue", "name": "Audio", "value": "Dual Burr-Brown DACs, 32-bit / 96kHz" },
+    { "@type": "PropertyValue", "name": "Sequencer", "value": "64-step, 16-track pattern sequencer with parameter locks" },
+    { "@type": "PropertyValue", "name": "Storage", "value": "256GB SSD + Wi-Fi 6E cloud sync" },
+    { "@type": "PropertyValue", "name": "Build", "value": "Unibody anodized aluminum, 2.8 kg" },
+    { "@type": "PropertyValue", "name": "Battery", "value": "6 hours continuous use" },
+  ],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="{{COLOR_BG}}" />
+    <meta name="keywords" content="standalone beat machine, drum machine, MPC alternative, hardware sampler, groovebox, standalone sampler, beat maker, hardware sequencer, DAW-less, MCP-1 Obsidian, finger drumming, pad controller" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="product" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={siteUrl + "/images/studio-scene.jpg"} />
+    <meta property="og:site_name" content="MCP-1 Obsidian" />
+    <meta property="product:price:amount" content="2499.00" />
+    <meta property="product:price:currency" content="USD" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={siteUrl + "/images/studio-scene.jpg"} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://rsms.me/" />
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(productSchema)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  @import "../styles/global.css";
+</style>

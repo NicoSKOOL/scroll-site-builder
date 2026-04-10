@@ -1,0 +1,304 @@
+---
+const cards = [
+  {
+    eyebrow: "01 / Display",
+    title: "7\" OLED touchscreen",
+    body: "A 120Hz edge-to-edge touch interface tuned for waveforms, step sequencer patterns, and mix levels. No menu diving, no skeuomorphic knobs.",
+    meter: { label: "Refresh", value: 120, suffix: "Hz", fill: 92 },
+  },
+  {
+    eyebrow: "02 / Pads",
+    title: "16 velocity drum pads",
+    body: "Medical-grade silicone pad controller tuned over 14 months with 40+ producers and finger drummers. RGB-lit, aftertouch-enabled, 2 ms response.",
+    meter: { label: "Response", value: 2, suffix: "ms", fill: 95 },
+  },
+  {
+    eyebrow: "03 / Audio",
+    title: "32-bit sampler engine",
+    body: "Dual Burr-Brown DACs at 32-bit / 96kHz balanced stereo. Record, chop, stretch, and layer samples with zero artifacts up to ±50% speed change.",
+    meter: { label: "Bit depth", value: 32, suffix: "-bit", fill: 88 },
+  },
+  {
+    eyebrow: "04 / Build",
+    title: "Unibody aluminum chassis",
+    body: "Machined from a single block of anodized aluminum. Matte-coated. No visible screws. 2.8 kg of hardware designed to outlast the software era.",
+    meter: { label: "Mass", value: 2.8, suffix: " kg", fill: 72 },
+  },
+];
+
+const stats = [
+  { value: 3, suffix: "s", label: "Boot time" },
+  { value: 241, suffix: "", label: "Proprietary components" },
+  { value: 14, suffix: "mo", label: "Pad tuning research" },
+  { value: 6, suffix: "h", label: "Continuous battery" },
+];
+
+const quote = "What if the instrument disappeared and only the music remained?";
+---
+<section class="features" id="features" aria-label="Features">
+  <div class="container">
+    <header class="features__head">
+      <span class="eyebrow" data-reveal>Engineering notes</span>
+      <h2 class="features__title display" data-reveal>Hardware sequencer.<br/>Sampler. Synth.<br/>One machine.</h2>
+      <p class="features__lede" data-reveal>Every component of the MCP-1 Obsidian was built to replace a compromise. A drum machine that sequences like an MPC. A sampler that stretches without artifacts. A groovebox that boots in three seconds. No menus, no latency, no DAW.</p>
+    </header>
+
+    <div class="cards">
+      {cards.map((c, i) => (
+        <article class="card" data-card data-index={i}>
+          <div class="card__glow" aria-hidden="true"></div>
+          <div class="card__inner">
+            <span class="eyebrow">{c.eyebrow}</span>
+            <h3 class="card__title">{c.title}</h3>
+            <p class="card__body">{c.body}</p>
+            <div class="card__meter" data-fill={c.meter.fill}>
+              <div class="card__meter-label">
+                <span class="mono">{c.meter.label}</span>
+                <span class="mono card__meter-value">{c.meter.value}{c.meter.suffix}</span>
+              </div>
+              <div class="card__meter-track">
+                <div class="card__meter-fill"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="quote" data-quote>
+      <span class="eyebrow">Manifesto</span>
+      <p class="quote__text" data-scramble>{quote}</p>
+    </div>
+
+    <div class="stats" id="specs">
+      {stats.map((s) => (
+        <div class="stat">
+          <div class="stat__value"><span data-counter data-to={s.value} data-decimals={String(s.value).includes('.') ? 1 : 0}>0</span><em>{s.suffix}</em></div>
+          <div class="stat__label mono">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .features {
+    position: relative;
+    padding: clamp(7rem, 14vh, 14rem) 0 clamp(5rem, 10vh, 10rem);
+    background:
+      radial-gradient(1200px 600px at 80% 0%, rgba({{COLOR_ACCENT_RGB}}, 0.06), transparent 60%),
+      var(--obsidian);
+  }
+  .features__head { max-width: 900px; margin-bottom: 6rem; }
+  .features__title { margin-top: 18px; }
+  .features__lede {
+    margin-top: 28px;
+    max-width: 560px;
+    color: var(--concrete);
+    font-size: clamp(1rem, 1.15vw, 1.15rem);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--smoke);
+    margin-bottom: 8rem;
+  }
+  .card {
+    position: relative;
+    background: var(--carbon);
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 360px;
+    transition: background 500ms var(--ease);
+  }
+  .card:hover { background: {{COLOR_SURFACE_HOVER}}; }
+
+  .card__glow {
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 400ms var(--ease);
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba({{COLOR_ACCENT_RGB}}, 0.18), transparent 60%);
+    z-index: 1;
+  }
+  .card:hover .card__glow { opacity: 1; }
+
+  .card__inner {
+    position: relative;
+    z-index: 2;
+    padding: 40px 32px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 16px;
+  }
+  .card__title {
+    font-size: clamp(1.35rem, 1.8vw, 1.75rem);
+    margin-top: 6px;
+    line-height: 1;
+  }
+  .card__body {
+    color: var(--concrete);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    flex: 1;
+  }
+  .card__meter { margin-top: auto; }
+  .card__meter-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .card__meter-value { color: var(--amber); }
+  .card__meter-track {
+    height: 2px;
+    background: var(--smoke);
+    position: relative;
+    overflow: hidden;
+  }
+  .card__meter-fill {
+    position: absolute;
+    inset: 0 100% 0 0;
+    background: linear-gradient(90deg, var(--amber), rgba({{COLOR_ACCENT_RGB}},0.3));
+    box-shadow: 0 0 18px rgba({{COLOR_ACCENT_RGB}},0.6);
+  }
+
+  .quote {
+    max-width: 1100px;
+    margin: 0 auto 8rem;
+    text-align: left;
+  }
+  .quote__text {
+    margin-top: 28px;
+    font-size: clamp(1.8rem, 4.2vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+    text-transform: uppercase;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--smoke);
+  }
+  .stat {
+    background: var(--obsidian);
+    padding: 40px 32px;
+  }
+  .stat__value {
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--studio-white);
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+  .stat__value em { font-style: normal; color: var(--amber); font-size: 0.5em; }
+  .stat__label { margin-top: 12px; color: var(--concrete); }
+
+  [data-reveal], [data-card], [data-quote], .stat { opacity: 0; transform: translateY(32px); }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Header reveal
+  gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el, i) => {
+    gsap.to(el, {
+      opacity: 1, y: 0, duration: 1, ease: 'power3.out',
+      delay: i * 0.08,
+      scrollTrigger: { trigger: el, start: 'top 85%' }
+    });
+  });
+
+  // Cards staggered reveal + progress bars
+  const cards = gsap.utils.toArray<HTMLElement>('[data-card]');
+  gsap.to(cards, {
+    opacity: 1, y: 0, duration: 1, ease: 'power3.out',
+    stagger: 0.12,
+    scrollTrigger: { trigger: '.cards', start: 'top 80%' }
+  });
+
+  cards.forEach((card) => {
+    const fill = card.querySelector<HTMLElement>('.card__meter-fill')!;
+    const target = Number(card.querySelector<HTMLElement>('.card__meter')!.dataset.fill || 80);
+    gsap.fromTo(fill, { right: '100%' }, {
+      right: `${100 - target}%`,
+      duration: 1.4,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: card, start: 'top 75%' }
+    });
+
+    // Mouse-following glow
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const mx = ((e.clientX - r.left) / r.width) * 100;
+      const my = ((e.clientY - r.top) / r.height) * 100;
+      card.style.setProperty('--mx', `${mx}%`);
+      card.style.setProperty('--my', `${my}%`);
+    });
+  });
+
+  // Scramble quote reveal
+  const scrambleChars = '█▓▒░@#*!?+=<>/\\|';
+  const scrambleEl = document.querySelector<HTMLElement>('[data-scramble]')!;
+  const originalText = scrambleEl.textContent || '';
+  gsap.to('[data-quote]', {
+    opacity: 1, y: 0, duration: 1, ease: 'power3.out',
+    scrollTrigger: { trigger: '[data-quote]', start: 'top 78%' }
+  });
+  ScrollTrigger.create({
+    trigger: scrambleEl,
+    start: 'top 75%',
+    once: true,
+    onEnter: () => {
+      const len = originalText.length;
+      const duration = 1.8;
+      const start = performance.now();
+      function tick(now: number) {
+        const progress = Math.min(1, (now - start) / (duration * 1000));
+        const revealCount = Math.floor(progress * len);
+        let out = '';
+        for (let i = 0; i < len; i++) {
+          if (i < revealCount || originalText[i] === ' ' || originalText[i] === '\n') {
+            out += originalText[i];
+          } else {
+            out += scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
+          }
+        }
+        scrambleEl.textContent = out;
+        if (progress < 1) requestAnimationFrame(tick);
+        else scrambleEl.textContent = originalText;
+      }
+      requestAnimationFrame(tick);
+    }
+  });
+
+  // Stats counters
+  gsap.utils.toArray<HTMLElement>('.stat').forEach((stat, i) => {
+    gsap.to(stat, {
+      opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
+      delay: i * 0.08,
+      scrollTrigger: { trigger: '.stats', start: 'top 82%' }
+    });
+    const counter = stat.querySelector<HTMLElement>('[data-counter]')!;
+    const to = Number(counter.dataset.to || 0);
+    const decimals = Number(counter.dataset.decimals || 0);
+    const obj = { v: 0 };
+    gsap.to(obj, {
+      v: to,
+      duration: 2,
+      ease: 'power2.out',
+      scrollTrigger: { trigger: stat, start: 'top 82%' },
+      onUpdate: () => { counter.textContent = obj.v.toFixed(decimals); }
+    });
+  });
+</script>

@@ -1,0 +1,14 @@
+{
+  "name": "scroll-site-builder",
+  "version": "0.1.0",
+  "description": "Turns a product video and brand markdown into a scroll-animated Astro marketing site with GSAP ScrollTrigger, JSON-LD SEO schemas, and optional Cloudflare Pages deploy.",
+  "author": {
+    "name": "Nicolas Gorrono"
+  },
+  "commands": {
+    "autoDiscover": true
+  },
+  "skills": {
+    "autoDiscover": true
+  }
+}

@@ -1,0 +1,148 @@
+---
+---
+<section class="cta" id="pre-order" aria-label="Pre-order">
+  <div class="cta__ambient" aria-hidden="true"></div>
+  <div class="container cta__inner">
+    <span class="eyebrow" data-cta-reveal>The beat is waiting.</span>
+    <h2 class="cta__headline display" data-cta-reveal>
+      <span>Silence</span>
+      <span class="cta__headline-glow">before</span>
+      <span>the beat.</span>
+    </h2>
+    <p class="cta__body" data-cta-reveal>Limited first run of the MCP-1 Obsidian standalone beat machine. Ships Q4 2026. Reserve your unit with a refundable $250 deposit.</p>
+    <div class="cta__actions" data-cta-reveal>
+      <a class="btn" href="#">Pre-order · $2,499</a>
+      <a class="btn btn--ghost" href="#">Read the spec sheet</a>
+    </div>
+    <div class="cta__meta mono" data-cta-reveal>
+      <span>◉ 312 units left in first run</span>
+      <span>Designed in New York · Built for the studio</span>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <span class="nav__mark">MCP-1</span>
+      <span class="nav__sub"> OBSIDIAN</span>
+    </div>
+    <span class="mono">© 2026 MCP · Silence before the beat.</span>
+  </div>
+</footer>
+
+<style>
+  .cta {
+    position: relative;
+    padding: clamp(8rem, 18vh, 16rem) 0 clamp(8rem, 16vh, 14rem);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .cta__ambient {
+    position: absolute;
+    inset: -20%;
+    z-index: -1;
+    background:
+      radial-gradient(600px circle at 20% 40%, rgba({{COLOR_ACCENT_RGB}},0.18), transparent 60%),
+      radial-gradient(900px circle at 80% 60%, rgba({{COLOR_ACCENT_RGB}},0.10), transparent 65%),
+      var(--obsidian);
+    filter: blur(40px);
+  }
+  .cta__inner { text-align: center; max-width: 900px; margin-inline: auto; }
+  .cta__headline {
+    margin: 24px 0 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: center;
+  }
+  .cta__headline-glow {
+    background: linear-gradient(135deg, var(--amber) 0%, {{COLOR_ACCENT_LIGHT}} 40%, var(--amber) 70%, var(--amber-dim) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 80px rgba({{COLOR_ACCENT_RGB}}, 0.3);
+  }
+  .cta__body { color: var(--concrete); max-width: 520px; margin-inline: auto; }
+  .cta__actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 44px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 18px 32px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--obsidian);
+    background: var(--amber);
+    transition: box-shadow 400ms var(--ease), transform 400ms var(--ease);
+    display: inline-block;
+  }
+  .btn:hover {
+    box-shadow: 0 0 48px rgba({{COLOR_ACCENT_RGB}},0.5), 0 0 120px rgba({{COLOR_ACCENT_RGB}},0.2);
+    transform: translateY(-1px);
+  }
+  .btn--ghost {
+    background: transparent;
+    color: var(--studio-white);
+    box-shadow: inset 0 0 0 1px rgba({{COLOR_FG_RGB}},0.15);
+  }
+  .btn--ghost:hover {
+    box-shadow: inset 0 0 0 1px rgba({{COLOR_ACCENT_RGB}},0.4), 0 0 32px rgba({{COLOR_ACCENT_RGB}},0.15);
+  }
+  .cta__meta {
+    margin-top: 56px;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    color: var(--concrete);
+    flex-wrap: wrap;
+  }
+
+  [data-cta-reveal] { opacity: 0; transform: translateY(28px); }
+
+  .footer {
+    padding: 32px 0;
+    background: var(--obsidian);
+    border-top: 1px solid rgba({{COLOR_FG_RGB}},0.06);
+  }
+  .footer__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--concrete);
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsap.utils.toArray<HTMLElement>('[data-cta-reveal]').forEach((el, i) => {
+    gsap.to(el, {
+      opacity: 1,
+      y: 0,
+      duration: 1.1,
+      ease: 'power3.out',
+      delay: i * 0.1,
+      scrollTrigger: { trigger: '.cta', start: 'top 70%' }
+    });
+  });
+
+  // Subtle ambient drift
+  gsap.to('.cta__ambient', {
+    backgroundPosition: '20% 50%',
+    duration: 18,
+    ease: 'sine.inOut',
+    repeat: -1,
+    yoyo: true,
+  });
+</script>

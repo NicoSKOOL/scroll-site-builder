@@ -1,0 +1,215 @@
+---
+const faqs = [
+  {
+    q: "Is the MCP-1 Obsidian a true standalone beat machine?",
+    a: "Yes. It's fully DAW-less: sequencer, drum pads, sampler, synth engine, and mixer all run on ObsidianOS directly on the hardware. Boot time is under 3 seconds and your last session is recalled instantly. A laptop is optional: USB-C lets you also use the MCP-1 as a 32-bit studio audio interface if you want one.",
+  },
+  {
+    q: "How does it compare to an Akai MPC Live II or Maschine+?",
+    a: "The MCP-1 Obsidian sits in the same standalone hardware category as the MPC Live II, MPC Key 61, and Native Instruments Maschine+, but takes a different philosophy. We removed the menu trees and skeuomorphic UI, built a custom real-time OS, added a 120Hz OLED instead of a low-refresh LCD, and machined the whole chassis from a single block of aluminum. Same job: a standalone beat machine. Different instrument.",
+  },
+  {
+    q: "Can you make professional beats without a DAW on this drum machine?",
+    a: "That's exactly what it's built for. The 16-track step sequencer handles pattern chains up to 64 steps per track with per-step parameter locks. The sampler chops, stretches, and layers with no audible artifacts up to ±50% speed change. The synth engine is a 4-voice polyphonic analog-modeled instrument. Mix it with per-track EQ, compression, and master bus saturation, then export directly to Ableton Live, Logic Pro, or FL Studio if you ever want to.",
+  },
+  {
+    q: "What audio quality does the hardware sampler deliver?",
+    a: "Dual Burr-Brown DACs at 32-bit / 96 kHz. Balanced TRS stereo outputs, a dedicated headphone out, and a stereo input for sampling. The in-house time-stretch algorithm is artifact-free up to ±50% speed change, rivaling the best DAW-based samplers.",
+  },
+  {
+    q: "How much storage does the MCP-1 have, and can I expand it?",
+    a: "256 GB of internal SSD, pre-loaded with 12 GB of curated sounds and sample packs designed exclusively for the MCP-1. Wi-Fi 6E Cloud Sync keeps every session backed up to your private vault, so you can start a beat on one MCP-1 and finish it on another.",
+  },
+  {
+    q: "Will my beats export to Ableton Live, Logic Pro, or FL Studio?",
+    a: "Yes. The ObsidianOS session format is open and exports directly to Ableton Live, Logic Pro, and FL Studio. MIDI, stems, and the full session tree come with it. Nothing gets locked inside the machine.",
+  },
+  {
+    q: "How long does the battery last for a mobile beat-making session?",
+    a: "Six hours of continuous use, charged over USB-C. A single rear-panel LED pulses slowly while charging. No screens, no percentages, no distractions.",
+  },
+  {
+    q: "When does the MCP-1 Obsidian ship, and what does the pre-order include?",
+    a: "Ships Q4 2026. Pre-orders secure your place in the limited first run with a fully refundable $250 deposit. You'll be notified before shipping to complete payment, and can cancel any time before then.",
+  },
+  {
+    q: "Is there a warranty on this standalone sampler?",
+    a: "Two years, worldwide. If something fails in normal studio use, we repair or replace the unit. The unibody aluminum construction is engineered to outlast the warranty by an order of magnitude.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((f) => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": { "@type": "Answer", "text": f.a },
+  })),
+};
+---
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+<section class="faq" id="faq" aria-label="Frequently asked questions">
+  <div class="container faq__inner">
+    <header class="faq__head">
+      <span class="eyebrow" data-faq-reveal>Questions</span>
+      <h2 class="faq__title display" data-faq-reveal>Beat machine<br/>FAQ.</h2>
+      <p class="faq__lede">Everything producers ask before pre-ordering a standalone beat machine.</p>
+    </header>
+
+    <div class="faq__list">
+      {faqs.map((item, i) => (
+        <details class="faq__item" data-faq-item style={`--i:${i}`}>
+          <summary class="faq__summary">
+            <span class="faq__num mono">{String(i + 1).padStart(2, '0')}</span>
+            <span class="faq__q">{item.q}</span>
+            <span class="faq__icon" aria-hidden="true">
+              <span></span><span></span>
+            </span>
+          </summary>
+          <div class="faq__body">
+            <p>{item.a}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    position: relative;
+    padding: clamp(6rem, 12vh, 12rem) 0;
+    background: var(--obsidian);
+  }
+  .faq__inner {
+    display: grid;
+    grid-template-columns: minmax(240px, 1fr) 2fr;
+    gap: clamp(3rem, 6vw, 7rem);
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .faq__inner { grid-template-columns: 1fr; }
+  }
+
+  .faq__head { position: sticky; top: 140px; }
+  .faq__title { margin-top: 18px; }
+  .faq__lede { margin-top: 24px; color: var(--concrete); max-width: 320px; font-size: 0.95rem; }
+
+  .faq__list { display: flex; flex-direction: column; }
+
+  .faq__item {
+    position: relative;
+    border-top: 1px solid rgba({{COLOR_FG_RGB}}, 0.08);
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  .faq__item:last-child { border-bottom: 1px solid rgba({{COLOR_FG_RGB}}, 0.08); }
+
+  .faq__summary {
+    list-style: none;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 24px;
+    padding: 28px 0;
+    cursor: pointer;
+    transition: padding 400ms var(--ease);
+  }
+  .faq__summary::-webkit-details-marker { display: none; }
+  .faq__summary:hover .faq__q { color: var(--amber); }
+
+  .faq__num {
+    color: var(--concrete);
+    font-size: 11px;
+  }
+  .faq__q {
+    font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--studio-white);
+    transition: color 400ms var(--ease);
+  }
+
+  .faq__icon {
+    position: relative;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+  .faq__icon span {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 1.5px;
+    background: var(--studio-white);
+    transform-origin: center;
+    transition: transform 500ms var(--ease), background 400ms var(--ease);
+  }
+  .faq__icon span:nth-child(2) { transform: rotate(90deg); }
+  .faq__item[open] .faq__icon span { background: var(--amber); }
+  .faq__item[open] .faq__icon span:nth-child(2) { transform: rotate(0deg); }
+
+  .faq__body {
+    overflow: hidden;
+    max-width: 640px;
+    padding: 0 0 28px 52px;
+  }
+  .faq__body p {
+    color: var(--concrete);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  .faq__item[open] .faq__summary { padding-bottom: 12px; }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsap.utils.toArray<HTMLElement>('[data-faq-reveal]').forEach((el, i) => {
+    gsap.to(el, {
+      opacity: 1, y: 0, duration: 1, ease: 'power3.out',
+      delay: i * 0.08,
+      scrollTrigger: { trigger: el, start: 'top 85%' }
+    });
+  });
+
+  gsap.utils.toArray<HTMLElement>('[data-faq-item]').forEach((item, i) => {
+    gsap.to(item, {
+      opacity: 1, y: 0, duration: 0.9, ease: 'power3.out',
+      delay: i * 0.05,
+      scrollTrigger: { trigger: item, start: 'top 88%' }
+    });
+
+    // Smooth open/close animation for the body
+    const body = item.querySelector<HTMLElement>('.faq__body')!;
+    const summary = item.querySelector<HTMLElement>('.faq__summary')!;
+
+    summary.addEventListener('click', (e) => {
+      e.preventDefault();
+      const isOpen = item.hasAttribute('open');
+
+      if (isOpen) {
+        gsap.to(body, {
+          height: 0,
+          opacity: 0,
+          duration: 0.45,
+          ease: 'power2.inOut',
+          onComplete: () => item.removeAttribute('open'),
+        });
+      } else {
+        item.setAttribute('open', '');
+        gsap.set(body, { height: 'auto', opacity: 1 });
+        const targetH = body.offsetHeight;
+        gsap.fromTo(body,
+          { height: 0, opacity: 0 },
+          { height: targetH, opacity: 1, duration: 0.55, ease: 'power3.out',
+            onComplete: () => body.style.height = 'auto' }
+        );
+      }
+    });
+  });
+</script>
